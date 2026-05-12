@@ -1,65 +1,27 @@
-Privacy Policy for KoiChi
+Privacy Policy
+Last updated: May 12, 2026
 
-Effective Date: April 6, 2026
+Pollito Productions operates the mobile application Koi Chi. This page informs you of our policies regarding the collection, use, and disclosure of personal data.
 
-KoiChi (“the app”) is a simple interactive experience designed to provide a relaxing environment. This Privacy Policy explains how information is handled when you use the app.
+1. Information Collection and Use
+While this app does not require a user account, we use third-party services that may collect information used to identify you and analyze app performance.
 
-1. Information We Collect
+2. Third-Party Services (AdMob)
+This app uses AdMob to serve advertisements. AdMob may collect and share certain data for advertising and analytics purposes, including:
 
-KoiChi does not directly collect personal information such as names, email addresses, or contact details.
+Device Identifiers (Advertising ID)
 
-However, the app uses third-party services that may collect certain information automatically.
+Approximate Location (derived from IP address)
 
-2. Third-Party Services
+App Activity (how you interact with ads)
 
-KoiChi uses Google AdMob to display advertisements and enable optional features (such as unlocking night mode through rewarded ads).
+For more information, please visit Google’s Privacy & Terms.
 
-AdMob may collect and process data including:
+3. Data Retention and Deletion
+We do not personally store any of your data on our own servers. However, since we use Google services, you can manage your advertising preferences and data through your Android device settings (Google > Ads).
 
-Device identifiers (such as Advertising ID)
-IP address
-Device information (model, OS version)
-App interaction data
-Diagnostic information (crash reports, performance data)
+4. Children’s Privacy
+This app is not directed at children under 13. We do not knowingly collect personal information from children.
 
-This data is used to:
-
-Provide and improve ads
-Prevent fraud
-Measure ad performance
-
-For more information, please see:
-https://policies.google.com/technologies/ads
-
-3. Data Usage
-
-Any data collected by third-party services is used for:
-
-Serving advertisements
-Improving app performance and stability
-Analytics and reporting
-
-KoiChi does not sell or share personal data independently.
-
-4. Data Security
-
-Data transmitted by third-party services is encrypted using standard industry practices (such as HTTPS).
-
-5. User Control
-
-Users can manage their ad preferences or opt out of personalized advertising through their device settings:
-
-Android: Settings → Google → Ads → “Opt out of Ads Personalization”
-6. Children’s Privacy
-
-KoiChi is not specifically directed toward children under the age of 13. The app does not knowingly collect personal information from children.
-
-7. Changes to This Policy
-
-This Privacy Policy may be updated from time to time. Any changes will be reflected on this page.
-
-8. Contact
-
-If you have any questions about this Privacy Policy, you can contact:
-
-pollitoproductions.dev@gmail.com
+5. Contact Us
+For any questions, contact: pollitoproductions.dev@gmail.com
