@@ -821,8 +821,10 @@
             // which is called by the Android side after the ad is successfully watched.
             if (window.Android && Android.showRewardedAd) {
                 Android.showRewardedAd();
+            } else {
+                // No ad system on the public site yet: grant the reward and proceed.
+                enableNightMode();
             }
-            // No fallback: ad must be watched to unlock night mode
         });
 
         document.getElementById('modal-btn-no').addEventListener('click', (e) => {
@@ -840,5 +842,6 @@
 
         init();
     </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0426ac3e9ee74f9f8fdc3998faa0bd2e"}'></script>
 </body>
 </html>
