@@ -773,7 +773,24 @@
         }
 
         // AdMob Rewarded Ad Integration
+        // rewarded-timeout-v1 (Dec 24 2026): bridge silence (no-fill / early
+        // close) used to leave the player with no feedback and no unlock.
+        // An 18s bounded timeout now re-opens this modal with an unavailable
+        // message and grants nothing; a late enableNightMode() after the
+        // timeout still unlocks (the ad really was watched). Web/no-bridge
+        // immediate grant is unchanged.
+        let rewardPending = false, rewardTimer = null;
         function showAdModal() {
+            document.querySelector('#modal-dialog p').textContent =
+                'Watch a short video to unlock the peaceful Night Mode for this session!';
+            document.getElementById('modal-overlay').classList.add('active');
+        }
+        function rewardAdFailed() {
+            if (!rewardPending) return;
+            rewardPending = false;
+            clearTimeout(rewardTimer);
+            document.querySelector('#modal-dialog p').textContent =
+                'AD UNAVAILABLE — TRY AGAIN LATER';
             document.getElementById('modal-overlay').classList.add('active');
         }
 
@@ -785,6 +802,8 @@
         // unlockNightMode is no longer needed; logic is now in the event handler below
 
         function enableNightMode() {
+            rewardPending = false;
+            clearTimeout(rewardTimer);
             // Mark reward as unlocked for this session
             state.nightModeUnlocked = true;
             state.nightMode = true;
@@ -806,7 +825,7 @@
                 document.getElementById('btn-night').classList.toggle('active', state.nightMode);
             } else {
                 // Only show ad modal the first time night mode is activated in this session
-                if (!state.nightMode) {
+                if (!state.nightMode && !rewardPending) {
                     showAdModal();
                 }
                 // If already in night mode and not unlocked, do nothing (can't toggle back until unlocked)
@@ -820,7 +839,13 @@
             // Call Android to show the rewarded ad. Night mode is only unlocked via enableNightMode()
             // which is called by the Android side after the ad is successfully watched.
             if (window.Android && Android.showRewardedAd) {
-                Android.showRewardedAd();
+                if (rewardPending) return; // no stacking attempts
+                rewardPending = true;
+                window.onRewardFailed = rewardAdFailed;
+                window.onRewardAdFailed = rewardAdFailed;
+                rewardTimer = setTimeout(rewardAdFailed, 18000); // rewarded-timeout-v1
+                try { Android.showRewardedAd(); }
+                catch (err) { rewardAdFailed(); } // broken bridge: message, no free grant
             } else {
                 // No ad system on the public site yet: grant the reward and proceed.
                 enableNightMode();
